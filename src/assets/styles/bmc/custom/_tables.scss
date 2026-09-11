@@ -1,3 +1,17 @@
+// bootstrap-vue-next adds b-table-fixed for the `fixed` prop but its
+// stylesheet is not imported, so define the rule here.
+.b-table-fixed {
+    table-layout: fixed;
+}
+
+// Fixed layout keeps the table at the container width, so set a floor to
+// let responsive tables scroll horizontally on small screens.
+@include media-breakpoint-down(md) {
+    .table-responsive-md > .b-table-fixed {
+        min-width: 768px;
+    }
+}
+
 .table {
     position: relative;
     z-index: $zindex-dropdown;

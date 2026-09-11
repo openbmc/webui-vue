@@ -39,6 +39,7 @@
         <b-table
           ref="table"
           responsive="md"
+          fixed
           selectable
           no-select-on-click
           sort-icon-left
@@ -146,42 +147,56 @@ const fields = [
     key: 'checkbox',
     sortable: false,
     label: '',
+    thStyle: { width: '50px' },
   },
   {
     key: 'name',
     sortable: true,
     label: i18n.global.t('pageSensors.table.name'),
+    thStyle: { width: '22%' },
+    tdClass: 'text-break',
   },
   {
     key: 'status',
     sortable: true,
     label: i18n.global.t('pageSensors.table.status'),
     tdClass: 'text-nowrap',
+    thStyle: { width: '11%' },
   },
   {
     key: 'lowerCritical',
     formatter: dataFormatter,
     label: i18n.global.t('pageSensors.table.lowerCritical'),
+    thStyle: { width: '12%' },
+    tdClass: 'text-break',
   },
   {
     key: 'lowerCaution',
     formatter: dataFormatter,
     label: i18n.global.t('pageSensors.table.lowerWarning'),
+    thStyle: { width: '12%' },
+    tdClass: 'text-break',
   },
   {
     key: 'currentValue',
     formatter: dataFormatter,
     label: i18n.global.t('pageSensors.table.currentValue'),
+    thStyle: { width: '12%' },
+    tdClass: 'text-break',
   },
   {
     key: 'upperCaution',
     formatter: dataFormatter,
     label: i18n.global.t('pageSensors.table.upperWarning'),
+    thStyle: { width: '12%' },
+    tdClass: 'text-break',
   },
   {
     key: 'upperCritical',
     formatter: dataFormatter,
     label: i18n.global.t('pageSensors.table.upperCritical'),
+    thStyle: { width: '12%' },
+    tdClass: 'text-break',
   },
 ];
 
