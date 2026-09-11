@@ -1,3 +1,9 @@
+// bootstrap-vue-next adds b-table-fixed for the `fixed` prop but its
+// stylesheet is not imported, so define the rule here.
+.b-table-fixed {
+    table-layout: fixed;
+}
+
 .table {
     position: relative;
     z-index: $zindex-dropdown;
