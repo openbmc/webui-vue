@@ -18,6 +18,14 @@
             </dd>
           </dl>
         </b-col>
+        <b-col v-if="duplexMode" md="3">
+          <dl>
+            <dt>{{ $t('pageNetwork.duplexMode') }}</dt>
+            <dd>
+              {{ duplexMode }}
+            </dd>
+          </dl>
+        </b-col>
       </b-row>
     </page-section>
     <page-section :section-title="$t('pageNetwork.interfaceSection')">
@@ -93,6 +101,15 @@ export default {
   },
   computed: {
     ...mapState('network', ['ethernetData']),
+    duplexMode() {
+      const fullDuplex = this.ethernetData?.[this.tabIndex]?.FullDuplex;
+      if (fullDuplex === true) {
+        return this.$t('pageNetwork.fullDuplex');
+      } else if (fullDuplex === false) {
+        return this.$t('pageNetwork.halfDuplex');
+      }
+      return null;
+    },
   },
   watch: {
     // Watch for change in tab index
