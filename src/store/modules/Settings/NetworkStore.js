@@ -1,6 +1,10 @@
 import api from '@/store/api';
 import i18n from '@/i18n';
 
+// Saving to the first interface updates DHCP settings on all interfaces
+const getFirstInterface = (state) =>
+  state.globalNetworkSettings.find(({ id }) => id === state.firstInterfaceId);
+
 const NetworkStore = {
   namespaced: true,
   state: {
@@ -18,9 +22,12 @@ const NetworkStore = {
     selectedInterfaceIndex: (state) => state.selectedInterfaceIndex,
   },
   mutations: {
-    setDomainNameState: (state, domainState) =>
-      (state.domainState = domainState),
-    setDnsState: (state, dnsState) => (state.dnsState = dnsState),
+    setDomainNameState: (state, domainState) => {
+      getFirstInterface(state).useDomainNameEnabled = domainState;
+    },
+    setDnsState: (state, dnsState) => {
+      getFirstInterface(state).useDnsEnabled = dnsState;
+    },
     setEthernetData: (state, ethernetData) =>
       (state.ethernetData = ethernetData),
     setFirstInterfaceId: (state, firstInterfaceId) =>
@@ -67,11 +74,27 @@ const NetworkStore = {
         };
       });
     },
-    setNtpState: (state, ntpState) => (state.ntpState = ntpState),
-    setDomainNameStateIpv6: (state, domainState) =>
-      (state.domainStateIpv6 = domainState),
-    setDnsStateIpv6: (state, dnsState) => (state.dnsStateIpv6 = dnsState),
-    setNtpStateIpv6: (state, ntpState) => (state.ntpStateIpv6 = ntpState),
+    setNtpState: (state, ntpState) => {
+      getFirstInterface(state).useNtpEnabled = ntpState;
+    },
+    setDomainNameStateIpv6: (state, domainState) => {
+      getFirstInterface(state).useDomainNameEnabledIpv6 = domainState;
+    },
+    setDnsStateIpv6: (state, dnsState) => {
+      getFirstInterface(state).useDnsEnabledIpv6 = dnsState;
+    },
+    setNtpStateIpv6: (state, ntpState) => {
+      getFirstInterface(state).useNtpEnabledIpv6 = ntpState;
+    },
+    // DHCP is configured per interface, so these write to the selected one
+    setDhcpEnabled: (state, dhcpState) => {
+      state.globalNetworkSettings[state.selectedInterfaceIndex].dhcpEnabled =
+        dhcpState;
+    },
+    setDhcp6Enabled: (state, dhcpState) => {
+      state.globalNetworkSettings[state.selectedInterfaceIndex].dhcp6Enabled =
+        dhcpState ? 'Enabled' : 'Disabled';
+    },
     setSelectedInterfaceId: (state, selectedInterfaceId) =>
       (state.selectedInterfaceId = selectedInterfaceId),
     setSelectedInterfaceIndex: (state, selectedInterfaceIndex) =>
@@ -114,7 +137,8 @@ const NetworkStore = {
           console.log('Network Data:', error);
         });
     },
-    async saveDhcpEnabledState({ state, dispatch }, dhcpState) {
+    async saveDhcpEnabledState({ commit, state, dispatch }, dhcpState) {
+      commit('setDhcpEnabled', dhcpState);
       const data = {
         DHCPv4: {
           DHCPEnabled: dhcpState,
@@ -125,7 +149,9 @@ const NetworkStore = {
           `${await this.dispatch('global/getBmcPath')}/EthernetInterfaces/${state.selectedInterfaceId}`,
           data,
         )
-        .then(dispatch('getEthernetData'))
+        .then(() => {
+          dispatch('getEthernetData');
+        })
         .then(() => {
           return i18n.global.t('pageNetwork.toast.successSaveNetworkSettings', {
             setting: i18n.global.t('pageNetwork.dhcp'),
@@ -133,6 +159,7 @@ const NetworkStore = {
         })
         .catch((error) => {
           console.log(error);
+          commit('setDhcpEnabled', !dhcpState);
           throw new Error(
             i18n.global.t('pageNetwork.toast.errorSaveNetworkSettings', {
               setting: i18n.global.t('pageNetwork.dhcp'),
@@ -140,7 +167,8 @@ const NetworkStore = {
           );
         });
     },
-    async saveDhcp6EnabledState({ state, dispatch }, dhcpState) {
+    async saveDhcp6EnabledState({ commit, state, dispatch }, dhcpState) {
+      commit('setDhcp6Enabled', dhcpState);
       const data = {
         DHCPv6: {
           OperatingMode: dhcpState ? 'Enabled' : 'Disabled',
@@ -151,7 +179,9 @@ const NetworkStore = {
           `${await this.dispatch('global/getBmcPath')}/EthernetInterfaces/${state.selectedInterfaceId}`,
           data,
         )
-        .then(dispatch('getEthernetData'))
+        .then(() => {
+          dispatch('getEthernetData');
+        })
         .then(() => {
           return i18n.global.t('pageNetwork.toast.successSaveNetworkSettings', {
             setting: i18n.global.t('pageNetwork.dhcp6'),
@@ -159,6 +189,7 @@ const NetworkStore = {
         })
         .catch((error) => {
           console.log(error);
+          commit('setDhcp6Enabled', !dhcpState);
           throw new Error(
             i18n.global.t('pageNetwork.toast.errorSaveNetworkSettings', {
               setting: i18n.global.t('pageNetwork.dhcp6'),
