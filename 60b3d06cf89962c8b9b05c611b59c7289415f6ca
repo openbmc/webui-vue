@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00630fa0_06880ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-02T02:26:40Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t we have settled on MiB, KiB, GiB, etc?  BMCs don\u0027t have hard drives which are the only things typically measured in MB (base 10). Probably everything in the BMC is base 2 units.",
+      "revId": "60b3d06cf89962c8b9b05c611b59c7289415f6ca",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
