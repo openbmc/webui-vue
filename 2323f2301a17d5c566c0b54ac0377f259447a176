@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cf3043_ea178984",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T12:47:37Z",
+      "side": 1,
+      "message": "Minor: after the PS2 rework this sentence no longer describes the session timeout, which now re-syncs from SessionService instead of restoring a saved value. Could you mention that, and why (a saved value could itself be unconfirmed)? A `Tested:` section would also help, e.g. how you made each save fail and confirmed the setting went back.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cec8314_92f851b1",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T12:47:37Z",
+      "side": 1,
+      "message": "Minor: the rapid-change concern from the session timeout thread also applies to RTAD and VTPM (line 221). Starting from Disabled: the user clicks Enable (request A), then Disable (request B). If A fails first, it commits \u0027Disabled\u0027; if B fails after that, it commits \u0027Enabled\u0027. The server is still Disabled but the switch shows Enabled.\n\nIt\u0027s an edge case and matches the existing `!protocolEnabled` behaviour for SSH, IPMI and Basic auth. A re-sync via getBiosStatus isn\u0027t a clean fit either: it reads current values from /Bios, not pending ones from /Bios/Settings, and it overwrites both attributes. Fine for a follow-up: disabling each switch in Policies.vue while its request is in progress would rule out overlapping requests for all the switches.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9f0b66_3b706d67",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T12:47:37Z",
+      "side": 1,
+      "message": "Nit: it would be good to cover the revert behaviour with a few store action tests (mock `@/store/api` with `patch` rejecting): RTAD and VTPM go back to their previous values, the session timeout is re-read from the server after a failed save, and the case where that re-read also fails. tests/unit/views/SecurityAndAccess/Certificates/CertificatesStore.spec.js has the `vi.mock(\u0027@/store/api\u0027)` + `createStore` pattern.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6443cb_3161f004",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T12:47:37Z",
+      "side": 1,
+      "message": "Minor: getSessionTimeout() swallows its own errors (line 94: `.catch((error) \u003d\u003e console.log(error))`). If the PATCH failed because of a transport error (timeout, dropped connection, BMC restart), this GET will usually fail too, nothing gets committed, and the store keeps the unsaved value committed on line 254. The user then sees the error toast while the select still shows the new value, which is the bug this change fixes.\n\nCould you keep the pre-request value only as a fallback for when the re-sync itself fails? For example:\n\n```\nconst previousValue \u003d state.sessionTimeoutValue; // before the optimistic commit\n...\n.catch(async (error) \u003d\u003e {\n  console.log(error);\n  await api\n    .get(\u0027/redfish/v1/SessionService\u0027)\n    .then(({ data }) \u003d\u003e commit(\u0027setSessionTimeoutValue\u0027, data.SessionTimeout))\n    .catch(() \u003d\u003e commit(\u0027setSessionTimeoutValue\u0027, previousValue));\n```\n\nAlternatively, getSessionTimeout could report whether it succeeded.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
