@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7a63f9_f97e0322",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "Nit: CONTRIBUTING.md asks for the imperative mood in the subject, e.g. \"Add Power page tests and a query error state\".",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb54ef7_42ff8c0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "This commit bundles two logical changes: test-only coverage for the 87281 follow-up, and a new user-visible component wired into three pages. Sensors and Reboot BMC weren\u0027t part of 87281, although \"Both were deferred from the Power page migration review\" reads as if they were. Could this be split into e.g. \"Add Power page unit tests\" and \"Add QueryErrorState to Power, Sensors and Reboot BMC\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfca796_4441c2b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "Thanks for the follow-up. The new specs are well structured (real QueryClient in usePowerControl.spec.js, good dirty-sync coverage in Power.spec.js, emit-once coverage in OverviewPower.spec.js) and all 32 pass locally.\n\nMain concern is inline on Power.vue: the banner doesn\u0027t cover a Chassis collection failure, and it will appear on transient polling errors. A few smaller comments on test coverage, message wording and commit scope.",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76aa5cb_009b10d5",
+        "filename": "src/components/Global/QueryErrorState.vue",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "Nit: bootstrap-vue-next 0.40.8 `BAlert` already renders `role\u003d\"alert\"`, `aria-live\u003d\"assertive\"` and `aria-atomic\u003d\"true\"` when visible, so the explicit `role` is redundant (no other `\u003calert\u003e` usage in src/ sets it).",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63aa6c2f_c20e603b",
+        "filename": "src/locales/en-US.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "Question: the commit message calls out 403 as a target case, but `shouldRetry` treats 4xx as non-transient, so reloading won\u0027t help, and the repo already has `global.accessDeniedAlert.message` / `AccessDeniedAlert` for permission failures. Should 4xx (or at least 403) use the access-denied wording instead, or should the generic text drop \"Reload the page to try again\"?",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e907479_8e9bfde5",
+        "filename": "src/views/ResourceManagement/Power.vue",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "`metricsQuery` polls (`refetchInterval: 30000`, `refetchOnWindowFocus: true`) with `placeholderData: (prev) \u003d\u003e prev`. In TanStack Query v5 a failed background refetch sets `status: \u0027error\u0027` but keeps `data`, so a single transient 5xx/network blip during polling shows \"Unable to load data. Reload the page...\" above a fully populated page, and (through the existing `:disabled\u003d\"loading || metricsQuery.isError.value\"`) locks the form until the next successful poll.\n\nSuggest `metricsQuery.isLoadingError.value`, which is only true when there is no successful data (see the snippet in the other comment on this line). Sensors and Reboot BMC don\u0027t poll, so they aren\u0027t affected.",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32898c9_420f0c49",
+        "filename": "src/views/ResourceManagement/Power.vue",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "This only reflects `metricsQuery`, but that query is gated on the Chassis collection (`enabled: computed(() \u003d\u003e !!environmentMetricsUri.value)` in usePowerControl.ts). If `GET /redfish/v1/Chassis` fails (403/500), `environmentMetricsUri` stays null, `metricsQuery` never runs and `isError` stays false. `isLoading` is also false for a disabled query, so the form stays enabled and empty with no banner; saving then throws \"Power control not loaded or not available\" and only the generic save-error toast appears. That\u0027s the \"empty form with no feedback\" case the commit message says is fixed.\n\n`chassisQuery` is already returned by `usePowerControl`, so a single flag could drive both the banner and the form\u0027s `:disabled`:\n\n```js\nconst loadFailed \u003d computed(\n  () \u003d\u003e chassisQuery.isError.value || metricsQuery.isLoadingError.value,\n);\n```\n\n(The same gap already exists in useRebootBmc.ts, where `isError` is only `bmcQuery.isError`, so a ServiceRoot failure shows no banner on Reboot BMC.)",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a724084_dee4e389",
+        "filename": "tests/unit/views/ResourceManagement/Power.spec.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-07T09:12:56Z",
+      "side": 1,
+      "message": "The only runtime change in this commit is the `QueryErrorState` render path, but no test exercises it: `isError` is hard-coded to `false` here, and there are no Sensors / Reboot BMC assertions. Could you make it configurable via `mocks.state` and add a case along these lines?\n\n```js\nit(\u0027shows the load-failure banner when the query errors\u0027, async () \u003d\u003e {\n  wrapper \u003d mountPower();\n  mocks.state.isError.value \u003d true;\n  await flushPromises();\n  expect(wrapper.find(\u0027[data-test-id\u003d\"query-error-state\"]\u0027).exists()).toBe(true);\n});\n```",
+      "revId": "e232ded426e93ef0e8f20c21e41d90c81dc285b7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
