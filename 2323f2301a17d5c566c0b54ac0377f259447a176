@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0df2d30d_b9724ea6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-07T14:26:25Z",
+      "side": 1,
+      "message": "Marking unresolved.",
+      "parentUuid": "61cf3043_ea178984",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad0218d8_77bbad41",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -52,6 +70,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2401760_99f77d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-07T14:26:25Z",
+      "side": 1,
+      "message": "I will update them to unresolved.",
+      "parentUuid": "b4d7ea57_c74092c3",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1cec8314_92f851b1",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-12-07T12:47:37Z",
       "side": 1,
       "message": "Minor: the rapid-change concern from the session timeout thread also applies to RTAD and VTPM (line 221). Starting from Disabled: the user clicks Enable (request A), then Disable (request B). If A fails first, it commits \u0027Disabled\u0027; if B fails after that, it commits \u0027Enabled\u0027. The server is still Disabled but the switch shows Enabled.\n\nIt\u0027s an edge case and matches the existing `!protocolEnabled` behaviour for SSH, IPMI and Basic auth. A re-sync via getBiosStatus isn\u0027t a clean fit either: it reads current values from /Bios, not pending ones from /Bios/Settings, and it overwrites both attributes. Fine for a follow-up: disabling each switch in Policies.vue while its request is in progress would rule out overlapping requests for all the switches.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0005aa_e2fd8af7",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-07T14:26:25Z",
+      "side": 1,
+      "message": "Marking unresolved.",
+      "parentUuid": "1cec8314_92f851b1",
       "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -86,6 +140,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6ff8dd_a8ae9e73",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-07T14:26:25Z",
+      "side": 1,
+      "message": "Marking unresolved.",
+      "parentUuid": "9d9f0b66_3b706d67",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0b6443cb_3161f004",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-12-07T12:47:37Z",
       "side": 1,
       "message": "Minor: getSessionTimeout() swallows its own errors (line 94: `.catch((error) \u003d\u003e console.log(error))`). If the PATCH failed because of a transport error (timeout, dropped connection, BMC restart), this GET will usually fail too, nothing gets committed, and the store keeps the unsaved value committed on line 254. The user then sees the error toast while the select still shows the new value, which is the bug this change fixes.\n\nCould you keep the pre-request value only as a fallback for when the re-sync itself fails? For example:\n\n```\nconst previousValue \u003d state.sessionTimeoutValue; // before the optimistic commit\n...\n.catch(async (error) \u003d\u003e {\n  console.log(error);\n  await api\n    .get(\u0027/redfish/v1/SessionService\u0027)\n    .then(({ data }) \u003d\u003e commit(\u0027setSessionTimeoutValue\u0027, data.SessionTimeout))\n    .catch(() \u003d\u003e commit(\u0027setSessionTimeoutValue\u0027, previousValue));\n```\n\nAlternatively, getSessionTimeout could report whether it succeeded.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a58d161_ed120dc0",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-07T14:26:25Z",
+      "side": 1,
+      "message": "Marking unresolved.",
+      "parentUuid": "0b6443cb_3161f004",
       "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
