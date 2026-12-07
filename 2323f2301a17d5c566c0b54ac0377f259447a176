@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4d7ea57_c74092c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-07T14:24:26Z",
+      "side": 1,
+      "message": "I see that there are comments and these are marked as resolved by @aravinths@ami.com, maybe by mistake. @vedangimittal3004@gmail.com, please have a look at them.",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1cec8314_92f851b1",
         "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
         "patchSetId": 2
