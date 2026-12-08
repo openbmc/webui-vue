@@ -469,6 +469,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a33d47e_eeb92948",
+        "filename": "src/views/Operations/Firmware/FirmwareCardsBmc.vue",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "Not fixed in PS10. The new `beforeRouteLeave` in FirmwareCardsBmc.vue (line 77) never runs: FirmwareCardsBmc is a child of Firmware.vue (`import BmcCards from \u0027./FirmwareCardsBmc\u0027`), and Vue Router only calls in-component route guards on the routed component. Leaving the Firmware page during a switch leaves the polling and the 2-minute step3 timer running.\n\nPlease move the cleanup to `beforeUnmount()` and add a cancelled flag so in-flight requests can\u0027t schedule new timers:\n```\nbeforeUnmount() {\n  this._switchCancelled \u003d true;\n  clearTimeout(this._switchTimer);\n},\n```",
+      "parentUuid": "4c7a6e01_1918c101",
+      "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b367ad7d_cf93edc5",
         "filename": "src/views/Operations/Firmware/FirmwareCardsBmc.vue",
         "patchSetId": 4
@@ -534,6 +552,24 @@
         "endLine": 202,
         "endChar": 32
       },
+      "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c964ead_64090456",
+        "filename": "src/views/Operations/Firmware/FirmwareCardsBmc.vue",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "Still open in PS10. The fixed 2-minute wait in step3() is still there (FirmwareCardsBmc.vue:234-235), and the new comment \"Waiting for 2 minutes for the system to come to OS ready state\" doesn\u0027t hold up: the \"Switch to running\" button is only enabled when the server is off (`:disabled\u003d\"isPageDisabled || !backup || !isServerOff\"`), and a BMC reboot doesn\u0027t change the host state, so there\u0027s no OS to wait for. The comment also sits after the `return`.\n\nCould we replace the sleep with a readiness check (e.g. Manager `Status.State \u003d\u003d\u003d \u0027Enabled\u0027`), or document the real reason for the wait?",
+      "parentUuid": "c1e485a1_d636f7ba",
       "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -705,6 +741,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e60418e_7482d950",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "Partly addressed: BootProgress is gone, but polling still goes through `store.dispatch(\u0027global/getSystemInfo\u0027)` (the Systems collection + ComputerSystem) rather than `/redfish/v1` or the Manager, and it isn\u0027t in a composable. The same ~50 lines are now copied into RebootBmc.vue (107-158) and FirmwareCardsBmc.vue (170-219).\n\nRebootBmc.vue was already on Composition API + vue-query (`useRebootBmc`), and this brings Vuex back into it (`useStore`, line 53). Could the polling move into a shared composable that probes `/redfish/v1` through the shared `api` instance, used by both views?",
+      "parentUuid": "37269952_c2c64401",
+      "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd665c7a_181f0cac",
         "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
         "patchSetId": 4
@@ -776,6 +830,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "117424a9_b345dec7",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "Partly addressed in PS10: the offline -\u003e online sequence is in place, but the stable-state step is still missing, since completion fires on the first successful `getSystemInfo`.\n\nTwo edge cases seen in manual testing on hardware:\n- Phase 1 treats any single failed request as \"offline\". The first `GET /redfish/v1/Systems` returned 500 just 0.3s after the reset POST.\n- Phase 2 treats a 401 as \"still offline\". The BMC was back about 62s after the POST, but the session was gone, so polls got 401 and completion was only reported about 2 minutes later, on another page (details in the patchset-level test report).\n\nSuggestion: treat only network errors/5xx as offline, treat any HTTP response (including 401) as \"back\", and then confirm Manager `Status.State \u003d\u003d\u003d \u0027Enabled\u0027`.",
+      "parentUuid": "3c081222_931e6b22",
+      "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "932b8698_b3af239a",
         "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
         "patchSetId": 4
@@ -817,6 +889,24 @@
         "endLine": 117,
         "endChar": 34
       },
+      "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580720aa_13d8526e",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "Partly addressed. `onBeforeRouteLeave` clears the pending timer (RebootBmc.vue:70), but if a request is in flight when the user leaves, its `.then`/`.catch` schedules a new timer (lines 122 and 150) and polling continues.\n\nReproduced on hardware: the 401 redirect to login happened while a poll was in flight, polling carried on from the login page, and \"BMC reboot completed successfully.\" later appeared on Overview. Leaving while the 60s timer was pending did stop it correctly.\n\nPlease add a cancelled flag (set on route leave/unmount) and check it in every callback before scheduling the next poll or showing a toast.",
+      "parentUuid": "a3712a70_c883d1db",
       "revId": "6a998fd1af0a5b41a644ae4dfb8672b8804e5f05",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }

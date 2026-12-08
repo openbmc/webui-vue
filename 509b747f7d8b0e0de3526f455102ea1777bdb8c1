@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9220ec4d_5603bb55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "The subject isn\u0027t in the imperative mood (\"Updated ...\"), and the body describes an earlier patchset: PS10 has no `bootProgress` computed, and polling is now two-phase (1s x 61, then 60s x 11) via `global/getSystemInfo`. It also doesn\u0027t mention the `getSystemInfo` behaviour change or the new `useToast.infoToast`.\n\nConsider rewording (e.g. \"Detect BMC reboot completion\"), and possibly splitting into: composable/toast, Reboot BMC page, firmware switch.",
+      "revId": "509b747f7d8b0e0de3526f455102ea1777bdb8c1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef007ef_b0b4b469",
+        "filename": "src/store/modules/GlobalStore.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "`getSystemInfo` now throws/rethrows, but its other callers don\u0027t handle the rejection: AppHeader.vue:254, KvmConsole.vue:102, SerialOverLanConsole.vue:100, VirtualMedia.vue:164 and OverviewServer.vue:90.\n\nReproduced on hardware: opening KVM, SOL console and Virtual media while the BMC was down logged 3x `Uncaught (in promise) Error: System path unavailable at getSystemInfo (GlobalStore.js:136)`.\n\nSince this change only exists for the reboot polling, could we keep `getSystemInfo` as it was and use a dedicated reachability check in the polling code instead? Polling through `getSystemInfo` also commits 4 global mutations on every poll.",
+      "revId": "509b747f7d8b0e0de3526f455102ea1777bdb8c1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ab4471_17b59f52",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "The Reboot button becomes clickable again as soon as the POST resolves (`isBusy` only reflects `mutation.isPending`), while completion polling keeps running for minutes. In manual testing it stayed enabled for ~20-50s after confirming. A second click starts a second reboot and a second polling loop, and `rebootTimer` is overwritten, so the first loop can no longer be cancelled.\n\nCould we track an `isMonitoring` ref while polling runs and include it in `:disabled`?",
+      "revId": "509b747f7d8b0e0de3526f455102ea1777bdb8c1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feef8b6f_96d10a5b",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "After testing the timeout path on hardware: when the BMC doesn\u0027t come back, the user gets \"Error rebooting BMC.\" about 11.5 minutes after the reboot had actually started, which reads as if the reboot request failed. A dedicated message (e.g. \"BMC did not come back online in time.\") would be clearer here.",
+      "revId": "509b747f7d8b0e0de3526f455102ea1777bdb8c1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed14858_62ae2f8f",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "When completion is detected, the Manager query isn\u0027t refreshed. `useRebootBmc` only invalidates it right after the POST (useRebootBmc.ts:71-72), while the BMC is still up, so \"Last BMC reboot\" keeps the old time after the completion toast. If that refetch fails during the outage, `shouldRetry` gives up after 3 attempts and `isRebootEnabled` stays false. In manual testing the button became disabled ~50s in and stayed disabled after polling ended.\n\nSuggest invalidating `rebootBmcQueryKey` when completion is detected.",
+      "revId": "509b747f7d8b0e0de3526f455102ea1777bdb8c1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3988716_72db4234",
+        "filename": "src/views/Operations/RebootBmc/RebootBmc.vue",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T13:50:46Z",
+      "side": 1,
+      "message": "Phase 2 waits 60s between attempts, and its first attempt runs right after the offline check failed, so it almost always fails too. Users can wait up to an extra minute after the BMC is back before they\u0027re told. Suggest a shorter interval (e.g. 5-10s) with an overall deadline. Same in FirmwareCardsBmc.vue:211.",
+      "revId": "509b747f7d8b0e0de3526f455102ea1777bdb8c1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
