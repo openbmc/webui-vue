@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b28404_ffe71088",
+        "filename": "src/store/modules/Settings/NetworkStore.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T07:16:05Z",
+      "side": 1,
+      "message": "**No unit tests for the new rollback behaviour**\n\nNothing under `tests/unit/**` covers `NetworkStore`, and this change adds eight optimistic-update and rollback paths. A small Vitest spec that makes `api.patch` reject and checks that `globalNetworkSettings` returns to its original value would have caught the DHCPv6 issue at line 192. At minimum, it should cover DHCPv6 called with the current value and one of the global toggles.\n\nExisting store-test pattern",
+      "revId": "e66822a74620916144eda0ccd110d83ed912009a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743c6f17_3170846f",
+        "filename": "src/store/modules/Settings/NetworkStore.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T07:16:05Z",
+      "side": 1,
+      "message": "**The rollback can write to the wrong interface**\n\n`setDhcpEnabled` and `setDhcp6Enabled` read `state.selectedInterfaceIndex` each time they run. The optimistic commit runs before `await this.dispatch(\u0027global/getBmcPath\u0027)` and the PATCH, but the rollback runs after them. If the user switches tabs while the request is in flight, the rollback writes `!dhcpState` to the newly selected interface. The interface that was actually saved stays in the optimistic state.\n\nSuggestion: look up the target interface once at the start of the action and use it for both commits. The fix for line 192 would cover this as well.",
+      "revId": "e66822a74620916144eda0ccd110d83ed912009a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d135c29c_bccad340",
+        "filename": "src/store/modules/Settings/NetworkStore.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T07:16:05Z",
+      "side": 1,
+      "message": "**The rollback sets `!dhcpState` instead of restoring the previous value**\n\nThe catch assumes the value before the save was the opposite of the one being saved, but that isn\u0027t always true. `TableIpv6.vue:253` (`deleteIpv6TableRow`) calls `saveDhcp6EnabledState(true)` without checking the current state. If DHCPv6 is already `Enabled` and the PATCH fails, this line sets it to `Disabled`. The UI then disagrees with the BMC until the next refresh. Before this change, a failure on that path left the store untouched, so the UI stayed correct.\n\nReproduced on hardware as a ReadOnly user, calling `network/saveDhcp6EnabledState(true)` on eth0 while DHCPv6 was `Enabled`:\n- PATCH `{\"DHCPv6\":{\"OperatingMode\":\"Enabled\"}}` returned **403**\n- store `dhcp6Enabled` went from `Enabled` to `Disabled`, and the switch shows **Disabled**\n- the BMC still reports `OperatingMode: \"Enabled\"`\n\nThe same applies to `saveDhcpEnabledState` (line 162).\n\nSuggestion: save the previous value before the optimistic commit and restore it in the catch, for example:\n```js\nconst iface \u003d state.globalNetworkSettings[state.selectedInterfaceIndex];\nconst previous \u003d iface.dhcp6Enabled;\ncommit(\u0027setDhcp6Enabled\u0027, dhcpState);\n// ...\n.catch((error) \u003d\u003e {\n  console.log(error);\n  // restore `previous` on `iface` through a mutation\n```",
+      "revId": "e66822a74620916144eda0ccd110d83ed912009a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2938be43_40346437",
+        "filename": "src/store/modules/Settings/NetworkStore.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-08T07:16:05Z",
+      "side": 1,
+      "message": "**Nit: Same `.then(dispatch(...))` bug in other actions**\n\nThis change fixes the call-immediately pattern in the two DHCP actions. The same pattern is still here and at lines 379, 400, 421, 442, 467 and 488:\n```js\n.then(dispatch(\u0027getEthernetData\u0027))\n```\n`dispatch` runs straight away, so the refresh starts before the PATCH finishes. Not a blocker for this change; worth fixing in a follow-up commit.",
+      "revId": "e66822a74620916144eda0ccd110d83ed912009a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
