@@ -36,6 +36,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7017df21_911af6ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-09T14:42:19Z",
+      "side": 1,
+      "message": "Updated the commit message. It now says that VirtualTPM and RTAD restore their previous value, while the session timeout re-reads SessionService after a failed save. It explains why: a saved value could itself be an unconfirmed optimistic value if the user changes the select again before the earlier request returns. It also notes that the previous value is only a fallback when the re-read fails. I added a Tested: section that describes the unit tests and how I forced each save to fail.",
+      "parentUuid": "0df2d30d_b9724ea6",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad0218d8_77bbad41",
@@ -108,6 +126,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a84d607d_c6978c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-09T14:42:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad0218d8_77bbad41",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372c22c0_1bf89772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-09T14:42:19Z",
+      "side": 1,
+      "message": "Addressed the comments.",
+      "parentUuid": "a862892d_fea8d651",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1cec8314_92f851b1",
         "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
         "patchSetId": 2
@@ -137,6 +191,24 @@
       "side": 1,
       "message": "Marking unresolved.",
       "parentUuid": "1cec8314_92f851b1",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb011798_9690de78",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-09T14:42:19Z",
+      "side": 1,
+      "message": "Agreed, overlapping requests can leave the switch out of sync with the server for RTAD and VTPM. As you noted, SSH, IPMI and Basic auth already behave the same way, so this patch doesn\u0027t make it worse. I\u0027ll handle it in a follow-up change by disabling each switch in Policies.vue while its request is in progress. That covers all the switches in one place, which fits better than a store-level re-sync. I\u0027d prefer to keep that UI change out of this patch.",
+      "parentUuid": "9e0005aa_e2fd8af7",
       "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -178,6 +250,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d159f555_77dcf5da",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-09T14:42:19Z",
+      "side": 1,
+      "message": "Done. I added tests/unit/views/SecurityAndAccess/Policies/PoliciesStore.spec.js, following the CertificatesStore.spec.js pattern with @/store/api mocked. It covers:\n\nRTAD reverting to its previous value in both directions.\nVTPM reverting to its previous value in both directions.\nThe session timeout being re-read from the server after a failed save.\nThe fallback to the previous value when that re-read also fails.\nThe success paths for RTAD and the session timeout.",
+      "parentUuid": "2e6ff8dd_a8ae9e73",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b6443cb_3161f004",
         "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
         "patchSetId": 2
@@ -207,6 +297,24 @@
       "side": 1,
       "message": "Marking unresolved.",
       "parentUuid": "0b6443cb_3161f004",
+      "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f979da3d_868ea83f",
+        "filename": "src/store/modules/SecurityAndAccess/PoliciesStore.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-09T14:42:19Z",
+      "side": 1,
+      "message": "Good catch, thanks. Done in the new patch set. saveSessionTimeoutValue now captures previousValue before the optimistic commit. On a failed save it re-reads /redfish/v1/SessionService and commits the server value. Only if that re-read also fails does it commit previousValue. So the select no longer keeps the unsaved value after a transport error.",
+      "parentUuid": "9a58d161_ed120dc0",
       "revId": "2323f2301a17d5c566c0b54ac0377f259447a176",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
