@@ -97,6 +97,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3971a77_0afbc4fd",
+        "filename": "src/views/HardwareStatus/Inventory/InventoryTableDimmSlot.vue",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "Partly done in PS6. The data column widths are now in one place (Inventory.vue), but the expand column is still `thStyle: { width: \u002750px\u0027 }` in each of the 8 InventoryTable*.vue files, and the 95% split in Inventory.vue depends on it. Could you add it next to the others, for example `:deep(.inventory-col-expand) { width: 50px; }`, and use `thClass` in the sub-tables?",
+      "parentUuid": "8489cad9_aa92e791",
+      "revId": "26948f43e5f6418866ac3e472225fc1144bc9f3a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbefcac1_9e05d8fb",
         "filename": "src/views/Logs/Dumps/Dumps.vue",
         "patchSetId": 3

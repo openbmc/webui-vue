@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "57637cd5_fbdbc1b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "This commit does two unrelated things: the Event Logs toolbar alignment and the table layout change across 15 tables. Could you split them into two commits? The toolbar fix is small and nearly ready (with the flex-wrap tweak), while the table part still needs work. Separate commits can also be reverted or bisected independently.",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cbd4ff_05d73f6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "Nit: This says tables without search or filter were left unchanged, but IPv4/IPv6 and the Inventory System, BMC manager, Chassis and Assembly tables have no search or filter and were changed (for cross-table alignment, which is a fine reason). Could you reword the rule, and add a Tested: line with the pages and screen widths you checked?",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "72ea9391_f265fea5",
@@ -14,6 +48,74 @@
       "writtenOn": "2026-11-26T12:13:35Z",
       "side": 1,
       "message": "Looks good to me",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561a7506_862dae09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "test on a BMC running PS6 (10.0.136.42, Edge, logged in as root), at 1440, 1280, 1024, 600 and 420px:\n\n- Event Logs toolbar: works. Filter, Delete all and Export all are on the same line at every width. With all filter tags selected at 420px, the tags overflow off the left edge (see the inline comment).\n- Column locking: doesn\u0027t work yet. Every touched table renders `b-table-fixed`, but no CSS for that class is loaded, so `table-layout` stays `auto` and columns still resize when searching (Event Logs and Sensors measured, see the inline comment).\n- With the missing rule injected to preview the intended result: Dumps, POST code logs, Inventory (all 8 tables line up) and Network look fine. Event Logs Status and some Sensors cells overflow at 1280px. At 600px, Event Logs and Sessions cells overflow, and the tables no longer scroll horizontally.\n- Inventory and Network column widths match the commit message: the Inventory column boundaries line up across sections, and IPv4/IPv6 Prefix/Subnet and Address origin line up.",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c891af_e5dda52c",
+        "filename": "src/views/Logs/EventLogs/EventLogs.vue",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "The alignment fix works. On the BMC, Filter, Delete all and Export all are now on the same line at 1440, 1024 and 600px.\n\nOne regression: a flex row doesn\u0027t wrap, but the old `text-end` inline layout did. TableFilter puts one badge per active filter inside the same flex item, so with several filters selected on a narrow screen the row overflows. At 420px with all 5 filters selected, the filter block starts at x \u003d -76px. The \"OK\" tag and half of \"Warning\" are cut off at the left edge and can\u0027t be scrolled to or removed. Adding `flex-wrap` keeps the alignment and fixes this:\n\n```\n\u003cb-col class\u003d\"d-flex flex-wrap align-items-center justify-content-end\"\u003e\n```",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7985b2_5ce3b21d",
+        "filename": "src/views/Logs/EventLogs/EventLogs.vue",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "The `fixed` prop doesn\u0027t take effect in this repo. bootstrap-vue-next only adds the class `b-table-fixed`. The rule for it (`.b-table-fixed{table-layout:fixed}`) is in `bootstrap-vue-next/dist/bootstrap-vue-next.css`, which webui-vue doesn\u0027t import, and nothing in `src/assets/styles` defines it.\n\nTested on a BMC running PS6 (Edge, 1280px wide):\n- The tables do get `class\u003d\"... b-table-fixed ...\"`, but the computed `table-layout` is still `auto` on Event Logs, Dumps, POST code logs, Sensors, Sessions, Inventory and Network.\n- Columns still resize when the search changes. Event Logs: Description went from 246px to 288px and Status from 135px to 112px after searching \"zzzz\". Sensors: Current value went from 140px to 114px after searching \"fan\".\n\nSo the main goal of the commit isn\u0027t met yet. Under auto layout the thStyle widths are only hints. This applies to every `fixed` added in this change.\n\nMy PS1 suggestion to switch to the built-in prop assumed the library CSS was loaded, and it isn\u0027t, sorry about that. The simplest fix is to define the rule once in our own styles, for example in `src/assets/styles/bmc/custom/_tables.scss`:\n\n```\n.b-table-fixed {\n  table-layout: fixed;\n}\n```\n\nImporting all of bootstrap-vue-next.css just for this would pull in a lot of unrelated styles.",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d63642e_37d41d3c",
+        "filename": "src/views/Logs/EventLogs/EventLogs.vue",
+        "patchSetId": 6
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T10:44:00Z",
+      "side": 1,
+      "message": "Once the layout really is fixed (I injected `.b-table-fixed{table-layout:fixed}` on the BMC to check), some widths are too narrow for real data. With fixed layout the content runs into the next cell instead of the column growing:\n- Event Logs at 1280px: the Status column is 105px, but the toggle plus the \"Unresolved\" label needs 127px, so it runs into the action icons.\n- Sensors at 1280px: values like 641827639393.33 need 132px in a 111px column, and names like AverageHostMemoryBandwidth... need 304px in a 214px column.\n- Below the md breakpoint the tables no longer scroll. With `table-layout: fixed` and `width: 100%`, the table stays at the container width, so `.table-responsive-md` has nothing to scroll. At 600px, Event Logs date (66/100px), status (58/127px) and actions (57/84px) overflow, and so does \"Disconnect\" in Sessions (69/106px). Today these tables scroll horizontally instead.\n\nCould you re-check the widths against real data? Status probably needs a fixed px width like the checkbox column. Also, please give the fixed tables a min-width so they still scroll on small screens, for example:\n\n```\n.table-responsive-md \u003e .b-table-fixed {\n  min-width: 768px;\n}\n```",
       "revId": "290c060397732fe367f240c73055391f47a814b1",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
