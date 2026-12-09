@@ -16,6 +16,108 @@
       "message": "Looks good to me",
       "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d7919d_3d27d7e7",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "I checked the count. With 96071 PS1 applied, `package-lock.json` has 90 entries that are neither `dev` nor `devOptional` (walking the closure from the root `dependencies` gives 90 as well). On current master, before 96071 merges, it is 465. So \"today ~80\" is off either way. The same number is at lines 19, 91-92, 107-108 and in the commit message. Maybe \"~90 (after 96071)\", or drop the number altogether.",
+      "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbddbf96_09856ccf",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "\"no `nodejs-native` at compile\" does not hold any more: line 62 runs `npm run build` (Vite) at compile, and line 137 says Phase 3 must run npm with `--ignore-scripts`. Both need Node/npm in `do_compile`. Maybe \"no network-enabled npm at compile\", or state that `nodejs-native` is still in `DEPENDS`?",
+      "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd502de_ffd25ed5",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "This bullet now contradicts the new notes further down. Lines 103-104 say the generated recipes \"are not packaged into the image\", and lines 143-144 say \"SBOM consumers have to read build dependencies, or the image SBOM still under-reports.\" So the image SBOM is not correct \"with no extra tooling\" on its own.\n\nCould you reword it to match, e.g.:\n\n```\n- **Per-dependency licenses in SPDX** - each generated recipe carries its own\n  `LICENSE`; `create-spdx` links them to webui-vue as build `dependsOn`, tagged\n  via `WEBUI_VUE_NPM_ROLE`. Consumers must follow those links (see Notes).\n```",
+      "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1fff05_70dcf96f",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "Question: the Problem section (lines 20-22) says `@ibm/telemetry-js` and the Vue SFC compiler are not compiled into `dist/`, but here they get `WEBUI_VUE_NPM_ROLE \u003d \"shipped\"`. So the SPDX \"shipped\" set will list packages that are not actually in the image. Is that over-reporting intended (e.g. CVE scanners would flag `@vue/compiler-sfc` as shipped)? If so, maybe call the set \"production closure\" rather than \"shipped\", so it is clear it is a superset of what ends up in `dist/`.",
+      "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486a4bfb_3cc41c41",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "Nit: the `typescript` exclusion is explained three times (lines 46-47, 53-55 and here). Keeping it once here and dropping the other two would be enough.",
+      "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38f1dd9_3911b0de",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "\"Phase 3\" is not defined anywhere in the doc; the three phases are only listed in your comment on the commit message. Could you add a short phase list under Scope of work (96071 -\u003e 96125 -\u003e meta-phosphor recipe), or just say \"the meta-phosphor `webui-vue` recipe\" here?",
+      "revId": "4342e8c5aa925cda0dfe3ecf02ad2cec25ae8335",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }

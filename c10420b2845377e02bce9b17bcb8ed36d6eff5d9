@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21f75ec6_b44256c6",
+        "filename": "docs/designs/oss-license-sbom.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-09T09:01:13Z",
+      "side": 1,
+      "message": "Thanks for adding this. The doc wording is narrower than what 96125 does, though. `generate_lock()` removes every generated `.bb` that was not written in this run (`if not entry.endswith(\".bb\") or entry in written: continue` ... `os.remove(path)`), and the file names are `{pn}_{version}.bb`. So a recipe is also deleted when its package version changes, or when the package is still in the lockfile but no longer reached by either walk (e.g. the `@vue/vue3-jest` tree once 96071 makes it dev-only). Your reply above (\"whose name is not in the new set is removed\") is the accurate one.\n\nSuggest something like: \"...deletes a generated `.bb` in `recipes-phosphor/webui-vue-npm/` when it is no longer in the regenerated set (package removed, version changed, or no longer reached by either walk)...\"",
+      "parentUuid": "d8064b4b_e55d143a",
+      "revId": "c10420b2845377e02bce9b17bcb8ed36d6eff5d9",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b5d9cab_44649632",
         "filename": "docs/designs/oss-license-sbom.md",
         "patchSetId": 1
