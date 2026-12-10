@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2083fdbe_13638014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "This patchset doesn\u0027t touch the ESLint config: eslint.config.js already lints `**/*.ts` on master (e8de341). The only lint-related change here is the lint-staged glob. Please reword this so it matches the diff.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8910888_a0bdd147",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "The parent\u0027s package-lock.json has no `node_modules/@types/js-cookie` entry; this patchset adds it together with the package.json devDependency. So \"the lockfile already had the package\" isn\u0027t accurate. Please update the wording.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dc0e0d_90fc6ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "Reviewed PS11. The refactor preserves behaviour and all earlier threads are addressed in the code.\n\nManually tested against a bmcweb BMC, comparing PS11 with its parent (50e92ab):\n- wrong password stays on /login with the error alert (login-attempt 401 exclusion works)\n- login, Overview, Sessions, Event logs, Network and Reboot BMC pages load; ETag cache populates and revisits get 304\n- deleting the active session server-side -\u003e next requests 401 -\u003e redirected to /login with cookies cleared (same as parent)\n- reactive / Event payloads are serialized identically to the parent by the request interceptor\n\nNot covered on this BMC: power metrics / inline $expand detection (Chassis collection is empty, $expand returns 501), 403 handling, and VITE_STORE_SESSION token persistence (bmcweb sets XSRF-TOKEN, so set_auth_token(token) is never called).\n\nLint is clean and the new unit tests pass. The only failing unit tests (AppHeader and Search snapshots) fail on the parent too.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45786216_97b5b590",
+        "filename": "package.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "`npm run typecheck` does not pass on this tree. With the pinned vue-tsc 2.2.12 / typescript 5.9.3 it exits with code 2 on src/views/Operations/RebootBmc/RebootBmc.vue:\n\n- TS2339: Property \u0027$filters\u0027 does not exist (lines 14-15)\n- TS7016: no declaration file for the .vue / JS imports (lines 39, 40, 43, 45)\n\nEither add what is needed for it to go green (a `*.vue` module declaration, a `ComponentCustomProperties` augmentation for `$filters`, declarations or `allowJs` for the JS modules), or move the script to a follow-up together with those fixes. As it stands the first person to run it gets errors unrelated to their change, and it can\u0027t be wired into CI or lint-staged.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8144f604_580526f6",
+        "filename": "src/api/client.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "Nit: the move dropped the explanation of why this exists (Bootstrap-Vue-Next @change handlers passing Event objects into PATCH payloads) and, in set_auth_token, the note that the cookie is session-only and cleared on logout. Worth carrying those short comments over so this doesn\u0027t later look like removable dead weight.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9debe2c0_015500d0",
+        "filename": "src/api/client.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "Nit: nothing imports `AxiosResponse` from \u0027@/api/client\u0027 (same situation as the InternalAxiosRequestConfig re-export removed in PS8). Drop it unless a follow-up such as 91407 needs it.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817ad06e_2b14832b",
+        "filename": "src/components/Composables/usePowerControl.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "src/components/Composables/useRebootBmc.ts is also a TanStack composable but still imports `api` from \u0027@/store/api\u0027, so it keeps resolving through src/store/api.d.ts. That shim now duplicates the real types in client.ts and has already drifted from them (`get()` returns `{ data: T }` instead of `CacheAxiosResponse\u003cT\u003e`, and the named exports are missing).\n\nCould you switch useRebootBmc.ts to \u0027@/api/client\u0027 in this change as well, and drop src/store/api.d.ts (or reduce it to a re-export of the client types)?",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274fe17f_1bfc30b4",
+        "filename": "src/store/api.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-10T10:17:34Z",
+      "side": 1,
+      "message": "Nit: this warning belonged to the old `import store from \u0027.\u0027`, which is gone now. The remaining import is \u0027@/api/client\u0027, which none of the CUSTOM_* aliases in vite.config.js touch, so this sentence can be dropped. The equivalent warning in main.js is the one that still matters.",
+      "revId": "f4909ca7dd1d45588aeb89c5a146b3833ebe1a9f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
