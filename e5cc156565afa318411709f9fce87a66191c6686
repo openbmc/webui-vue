@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d0dfdf_f83d0975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2026-12-11T15:28:45Z",
+      "side": 1,
+      "message": "And like npm run build works? Like we do from Yocto \nhttps://github.com/openbmc/openbmc/blob/ee8d943c61d117b0e869963f7f7e88d4f6a30e03/meta-phosphor/recipes-phosphor/webui/webui-vue_git.bb#L46",
+      "revId": "e5cc156565afa318411709f9fce87a66191c6686",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8f71e8_54a4d300",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2026-12-11T15:28:45Z",
+      "side": 1,
+      "message": "And like vuepress still works ? npm run docs:build \nhttps://github.com/openbmc/webui-vue/blob/6cf6246f29a9082055244363343a52426d686683/package.json#L18",
+      "revId": "e5cc156565afa318411709f9fce87a66191c6686",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d65e3ec_d9f2c5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2026-12-11T15:28:45Z",
+      "side": 1,
+      "message": "This looks reasonable to me.. But just want to make sure this didn\u0027t break anything else",
+      "revId": "e5cc156565afa318411709f9fce87a66191c6686",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
