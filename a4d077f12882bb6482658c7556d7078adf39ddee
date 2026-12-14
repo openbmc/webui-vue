@@ -24,6 +24,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e406fc_7ffffd1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-14T12:07:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4dc2f9da_6f2bc777",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "a4d077f12882bb6482658c7556d7078adf39ddee",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c2232ce_b678d1d4",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-12-01T15:14:40Z",
       "side": 1,
       "message": "managerQuery.data is never read. It only feeds isLoading and isError, and isError is not consumed by FactoryReset.vue: line 75 destructures only isServerOff, resetToDefaults, resetBios, isBusy, isLoading. The manager and system discovery logic exists twice in the same file: once in resolveManagerUri/resolveSystemUri and again in each queryFn. The resolvers also call /redfish/v1/ directly instead of using the cached useRedfishRoot() data.\n\n\nRedundant requests: each page mount makes 2 GETs whose data is never used. Each reset makes 2–3 more GETs to rediscover data the cache already holds.\n\nLoader can hang: if the manager GET fails, shouldRetry retries up to 3 times with backoff, and the page loading bar keeps running for a resource the page never uses.\n\nDivergence: this differs from the master sibling useRebootBmc.ts, which reads bmcQuery.data.value inside the mutation and gates the button with isRebootEnabled.\n\nWeak justification: the comment blames \"cache race conditions\", but disabling submit until the data is ready (as useRebootBmc does) solves that without duplicating the logic.\n\nRecommendation: Use the query data in the mutations and expose a readiness flag. Then delete resolveManagerUri and resolveSystemUri",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "a4d077f12882bb6482658c7556d7078adf39ddee",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c384c30_87f4fda1",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-14T12:07:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c2232ce_b678d1d4",
       "range": {
         "startLine": 92,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0427d46_9d5dd5f5",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-14T12:07:23Z",
+      "side": 1,
+      "message": "Disabling of the button will be deviation from the redfish because redfish allows doesn\u0027t prohibit to send another reset request while one is in progress so I believe we should keep it as it is . Marking as resolved",
+      "parentUuid": "30ffea74_79b79ce2",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 14
+      },
+      "revId": "a4d077f12882bb6482658c7556d7078adf39ddee",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "901a649a_ac264f1a",
@@ -83,6 +155,24 @@
       "writtenOn": "2026-12-01T15:14:40Z",
       "side": 1,
       "message": "The patch adds a Bios interface with Actions[\u0027#Bios.ResetBios\u0027].target, but nothing uses it. The BIOS reset target is still built by string concatenation, even though the code just followed the Bios link.\n\nThe Bios export is dead code. The reset path also ignores the service-advertised action target, which is inconsistent with the #Manager.ResetToDefaults handling on line 158, where the target is read from Actions.\n\nRecommendation: Either GET the Bios resource and use Actions[\u0027#Bios.ResetBios\u0027].target (falling back to the convention), or drop the unused Bios interface\n\n```\nconst biosUri \u003d system.Bios?.[\u0027@odata.id\u0027] ?? `${systemUri}/Bios`;\nconst { data: bios } \u003d await api.get\u003cBios\u003e(biosUri);\nawait api.post(\n  bios.Actions?.[\u0027#Bios.ResetBios\u0027]?.target ??\n    `${biosUri}/Actions/Bios.ResetBios`,\n);\n```",
+      "revId": "a4d077f12882bb6482658c7556d7078adf39ddee",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06aeb1fd_90c58cec",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-14T12:07:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "901a649a_ac264f1a",
       "revId": "a4d077f12882bb6482658c7556d7078adf39ddee",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
