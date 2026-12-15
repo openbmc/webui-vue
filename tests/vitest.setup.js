@@ -22,6 +22,8 @@ vi.mock('@/assets/images/built-on-openbmc-logo.svg?component', () => ({
 vi.mock('vue-router', () => ({
   createRouter: () => ({}),
   createMemoryHistory: () => ({}),
+  onBeforeRouteLeave: vi.fn(),
+  onBeforeRouteUpdate: vi.fn(),
   useRouter: () => ({
     push: vi.fn(),
     replace: vi.fn(),
