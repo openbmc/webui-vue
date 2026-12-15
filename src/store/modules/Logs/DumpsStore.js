@@ -117,12 +117,18 @@ const DumpsStore = {
           }),
         );
     },
-    async deleteAllDumps({ commit, state }) {
+    async deleteAllDumps({ commit, dispatch, state }) {
       const totalDumpCount = state.allDumps.length;
+      const clearLogAction = 'LogServices/Dump/Actions/LogService.ClearLog';
       return await api
-        .post(
-          `${await this.dispatch('global/getBmcPath')}/LogServices/Dump/Actions/LogService.ClearLog`,
-        )
+        .all([
+          api.post(
+            `${await this.dispatch('global/getBmcPath')}/${clearLogAction}`,
+          ),
+          api.post(
+            `${await this.dispatch('global/getSystemPath')}/${clearLogAction}`,
+          ),
+        ])
         .then(() => {
           commit('setAllDumps', []);
           return i18n.global.t(
@@ -132,6 +138,8 @@ const DumpsStore = {
         })
         .catch((error) => {
           console.log(error);
+          // One service may have been cleared even if the other failed
+          dispatch('getAllDumps');
           throw new Error(
             i18n.global.t('pageDumps.toast.errorDeleteDump', totalDumpCount),
           );
