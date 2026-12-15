@@ -18,6 +18,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8e73a5_6de873bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-15T12:44:32Z",
+      "side": 1,
+      "message": "Done. Removed toolbar styling related changes from this MR and updated it here - https://gerrit.openbmc.org/c/openbmc/webui-vue/+/98478",
+      "parentUuid": "57637cd5_fbdbc1b0",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00cbd4ff_05d73f6d",
@@ -82,6 +100,24 @@
       "writtenOn": "2026-12-09T10:44:00Z",
       "side": 1,
       "message": "The alignment fix works. On the BMC, Filter, Delete all and Export all are now on the same line at 1440, 1024 and 600px.\n\nOne regression: a flex row doesn\u0027t wrap, but the old `text-end` inline layout did. TableFilter puts one badge per active filter inside the same flex item, so with several filters selected on a narrow screen the row overflows. At 420px with all 5 filters selected, the filter block starts at x \u003d -76px. The \"OK\" tag and half of \"Warning\" are cut off at the left edge and can\u0027t be scrolled to or removed. Adding `flex-wrap` keeps the alignment and fixes this:\n\n```\n\u003cb-col class\u003d\"d-flex flex-wrap align-items-center justify-content-end\"\u003e\n```",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106d7815_2e06bf03",
+        "filename": "src/views/Logs/EventLogs/EventLogs.vue",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-15T12:44:32Z",
+      "side": 1,
+      "message": "Done. Updated here - https://gerrit.openbmc.org/c/openbmc/webui-vue/+/98478",
+      "parentUuid": "b3c891af_e5dda52c",
       "revId": "290c060397732fe367f240c73055391f47a814b1",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
