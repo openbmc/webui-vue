@@ -35,6 +35,13 @@
                 :filters="tableFilters"
                 @filter-change="onFilterChange"
               />
+              <b-button
+                variant="link"
+                :disabled="allDumps.length === 0"
+                @click="deleteAllDumps"
+              >
+                <icon-delete /> {{ $t('global.action.deleteAll') }}
+              </b-button>
             </b-col>
           </b-row>
           <table-toolbar
@@ -401,6 +408,25 @@ export default {
               });
           }
         }
+      }
+    },
+    async deleteAllDumps() {
+      const count = this.allDumps.length;
+      const ok = await this.confirmDialog(
+        i18n.global.t('pageDumps.modal.deleteDumpConfirmation', count),
+        {
+          title: i18n.global.t('pageDumps.modal.deleteDump', count),
+          okTitle: i18n.global.t('global.action.delete'),
+          okVariant: 'danger',
+          cancelTitle: i18n.global.t('global.action.cancel'),
+          autoFocusButton: 'cancel',
+        },
+      );
+      if (ok) {
+        this.$store
+          .dispatch('dumps/deleteAllDumps')
+          .then((success) => this.successToast(success))
+          .catch(({ message }) => this.errorToast(message));
       }
     },
     exportFileName(row) {
