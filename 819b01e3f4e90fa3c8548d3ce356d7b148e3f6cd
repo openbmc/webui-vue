@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a9f091_28cc3727",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-15T15:45:03Z",
+      "side": 1,
+      "message": "This only describes unit-level checks. This page wipes BMC or BIOS settings, so please add Tested: evidence from real hardware or QEMU: the platform, both reset types, and both host power states. Please include the host-On path, where the warning and checkbox must appear.",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc24f54_35a27b27",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-15T15:45:03Z",
+      "side": 1,
+      "message": "Per DSP0266, ManagerProvidingService is under ServiceRoot.Links, not at the top level. bmcweb returns \"Links\": { \"ManagerProvidingService\": ... }. So this is always null and the query always falls back to Managers.Members[0]. On a live BMC, the query key resolved to [..., \u0027manager\u0027, \u0027/redfish/v1/Managers\u0027].\n\nThis costs an extra GET on every load, and on a multi-manager system Members[0] might not be the BMC that provides the service. The wrong path comes from the ServiceRoot type in useRedfishRoot.ts:17 and from useRebootBmc.ts, so it\u0027s copied rather than new. Fine to fix it here (serviceRoot.value?.Links?.ManagerProvidingService plus the type) or in a small follow-up that covers both composables.",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63cb24f_74f7e4a2",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-15T15:45:03Z",
+      "side": 1,
+      "message": "With staleTime: Infinity, refetchOnMount: true never refetches. In TanStack Query v5, refetchOnMount: true only refetches stale data, and this data never goes stale. Combined with gcTime: Infinity, PowerState is read once per browser session.\n\nI checked this against a live BMC. After navigating away and back, and after clicking the header Refresh button (which only re-keys \u003crouter-view\u003e), the system query still had dataUpdateCount: 1, the same dataUpdatedAt, and isStale() false.\n\nThis matters for safety. Open the page with the host Off, power it on from Server power operations, and come back. isServerOff is still true, so FactoryResetModal hides the \"server is on\" warning and the required checkbox, and mustBeTrue passes. A BIOS or BMC reset can then go through on a running host without the confirmation. The old code read global/serverStatus, which the header refreshes.\n\nThe doc comment on line 27 (\"refetchOnMount: true ... to show fresh status\") also describes behaviour that doesn\u0027t happen.\n\nSuggestion: keep the long cache for the manager query, but always refetch power state:\n```ts\n// systemQuery\nstaleTime: 0,\nrefetchOnMount: \u0027always\u0027,\n```\nAlternatively, call systemQuery.refetch() before opening the modal.",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704f9c31_def4239c",
+        "filename": "src/views/Operations/FactoryReset/FactoryResetModal.vue",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001685
+      },
+      "writtenOn": "2026-12-15T15:45:03Z",
+      "side": 1,
+      "message": "The old Options API version had a watcher on isServerOff (immediate: true) that called v$.confirm.$touch(), so \"Field required\" showed as soon as the modal opened with the server on. That watcher was dropped, so the message now only appears after the checkbox changes or the user clicks confirm. Was dropping it intentional? The commit message doesn\u0027t mention the behaviour change.",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
