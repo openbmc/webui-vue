@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b0430d0d_58566b77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-15T17:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00cbd4ff_05d73f6d",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "72ea9391_f265fea5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -135,6 +153,24 @@
       "writtenOn": "2026-12-09T10:44:00Z",
       "side": 1,
       "message": "The `fixed` prop doesn\u0027t take effect in this repo. bootstrap-vue-next only adds the class `b-table-fixed`. The rule for it (`.b-table-fixed{table-layout:fixed}`) is in `bootstrap-vue-next/dist/bootstrap-vue-next.css`, which webui-vue doesn\u0027t import, and nothing in `src/assets/styles` defines it.\n\nTested on a BMC running PS6 (Edge, 1280px wide):\n- The tables do get `class\u003d\"... b-table-fixed ...\"`, but the computed `table-layout` is still `auto` on Event Logs, Dumps, POST code logs, Sensors, Sessions, Inventory and Network.\n- Columns still resize when the search changes. Event Logs: Description went from 246px to 288px and Status from 135px to 112px after searching \"zzzz\". Sensors: Current value went from 140px to 114px after searching \"fan\".\n\nSo the main goal of the commit isn\u0027t met yet. Under auto layout the thStyle widths are only hints. This applies to every `fixed` added in this change.\n\nMy PS1 suggestion to switch to the built-in prop assumed the library CSS was loaded, and it isn\u0027t, sorry about that. The simplest fix is to define the rule once in our own styles, for example in `src/assets/styles/bmc/custom/_tables.scss`:\n\n```\n.b-table-fixed {\n  table-layout: fixed;\n}\n```\n\nImporting all of bootstrap-vue-next.css just for this would pull in a lot of unrelated styles.",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72220c02_b9ec015e",
+        "filename": "src/views/Logs/EventLogs/EventLogs.vue",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-15T17:40:07Z",
+      "side": 1,
+      "message": "Done. Added .b-table-fixed { table-layout: fixed; } to _tables.scss.",
+      "parentUuid": "4c7985b2_5ce3b21d",
       "revId": "290c060397732fe367f240c73055391f47a814b1",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
