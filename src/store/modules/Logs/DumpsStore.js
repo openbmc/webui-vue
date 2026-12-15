@@ -117,25 +117,45 @@ const DumpsStore = {
           }),
         );
     },
-    async deleteAllDumps({ commit, state }) {
+    async deleteAllDumps({ dispatch, state }) {
       const totalDumpCount = state.allDumps.length;
-      return await api
-        .post(
-          `${await this.dispatch('global/getBmcPath')}/LogServices/Dump/Actions/LogService.ClearLog`,
-        )
-        .then(() => {
-          commit('setAllDumps', []);
-          return i18n.global.t(
-            'pageDumps.toast.successDeleteDump',
-            totalDumpCount,
-          );
-        })
-        .catch((error) => {
-          console.log(error);
-          throw new Error(
-            i18n.global.t('pageDumps.toast.errorDeleteDump', totalDumpCount),
-          );
-        });
+      const clearLogAction = 'LogServices/Dump/Actions/LogService.ClearLog';
+      let results;
+      try {
+        // Resolve both paths before issuing any POST so a path failure
+        // cannot leave one request in flight with an unhandled rejection
+        const [bmcPath, systemPath] = await Promise.all([
+          this.dispatch('global/getBmcPath'),
+          this.dispatch('global/getSystemPath'),
+        ]);
+        results = await Promise.allSettled([
+          api.post(`${bmcPath}/${clearLogAction}`),
+          api.post(`${systemPath}/${clearLogAction}`),
+        ]);
+      } catch (error) {
+        console.log(error);
+        throw new Error(
+          i18n.global.t('pageDumps.toast.errorDeleteDump', totalDumpCount),
+        );
+      }
+
+      results
+        .filter((result) => result.status === 'rejected')
+        .forEach((result) => console.log(result.reason));
+
+      // Refetch so the table reflects what the BMC actually cleared, even if
+      // only one of the services succeeded
+      await dispatch('getAllDumps');
+      const remainingCount = state.allDumps.length;
+      if (remainingCount > 0) {
+        throw new Error(
+          i18n.global.t('pageDumps.toast.errorDeleteDump', remainingCount),
+        );
+      }
+      return i18n.global.t(
+        'pageDumps.toast.successDeleteDump',
+        totalDumpCount - remainingCount,
+      );
     },
   },
 };
