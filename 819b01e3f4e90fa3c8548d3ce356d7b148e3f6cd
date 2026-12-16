@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18bd80f5_522c9cd3",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1003010
+      },
+      "writtenOn": "2026-12-16T08:28:03Z",
+      "side": 1,
+      "message": "This gates Reset to defaults on a successful GET of the Manager resource.\nbmcweb\u0027s handleManagerGet returns 500 for the whole response if any of its D-Bus lookups fails (e.g. systemd Progress, LocationCode, physical assets).\nOnce shouldRetry gives up, the button stays disabled and the page shows no message.\nAn unhealthy BMC is exactly when a BMC factory reset is most likely needed.\nThe old store only resolved the manager URI and then POSTed.",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed3bc1c2_842a14a0",
         "filename": "src/views/Operations/FactoryReset/FactoryResetModal.vue",
         "patchSetId": 3
