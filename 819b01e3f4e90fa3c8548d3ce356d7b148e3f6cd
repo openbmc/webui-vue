@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed3bc1c2_842a14a0",
+        "filename": "src/views/Operations/FactoryReset/FactoryResetModal.vue",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003010
+      },
+      "writtenOn": "2026-12-16T08:02:55Z",
+      "side": 1,
+      "message": "`modal` and the `ref\u003d\"modal\"` on line 4 are no longer read.\nThe old `$refs.modal.hide()` call was dropped, and the parent now closes the modal by setting `showResetModal \u003d false` in `onOkConfirm` (FactoryReset.vue:124).\nPlease remove both.",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "704f9c31_def4239c",
         "filename": "src/views/Operations/FactoryReset/FactoryResetModal.vue",
         "patchSetId": 3
