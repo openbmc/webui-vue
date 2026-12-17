@@ -18,6 +18,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956f0c09_1482f477",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-17T11:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a9f091_28cc3727",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adc24f54_35a27b27",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-15T15:45:03Z",
       "side": 1,
       "message": "Per DSP0266, ManagerProvidingService is under ServiceRoot.Links, not at the top level. bmcweb returns \"Links\": { \"ManagerProvidingService\": ... }. So this is always null and the query always falls back to Managers.Members[0]. On a live BMC, the query key resolved to [..., \u0027manager\u0027, \u0027/redfish/v1/Managers\u0027].\n\nThis costs an extra GET on every load, and on a multi-manager system Members[0] might not be the BMC that provides the service. The wrong path comes from the ServiceRoot type in useRedfishRoot.ts:17 and from useRebootBmc.ts, so it\u0027s copied rather than new. Fine to fix it here (serviceRoot.value?.Links?.ManagerProvidingService plus the type) or in a small follow-up that covers both composables.",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738a51de_af84b146",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-17T11:02:42Z",
+      "side": 1,
+      "message": "will fix up in a follow up MR",
+      "parentUuid": "adc24f54_35a27b27",
       "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -52,6 +88,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d0f88a_4a236f28",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-17T11:02:42Z",
+      "side": 1,
+      "message": "Acknowledged but didnt add systemQuery.refetch() because it will add an extra get before the modal, and if there\u0027s a failure in the request the modal wont open , user can reload the page and see the latest and he will get error on reset anyways if the system is not powered off , any further improvement should be a backend fix",
+      "parentUuid": "f63cb24f_74f7e4a2",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18bd80f5_522c9cd3",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-12-16T08:28:03Z",
       "side": 1,
       "message": "This gates Reset to defaults on a successful GET of the Manager resource.\nbmcweb\u0027s handleManagerGet returns 500 for the whole response if any of its D-Bus lookups fails (e.g. systemd Progress, LocationCode, physical assets).\nOnce shouldRetry gives up, the button stays disabled and the page shows no message.\nAn unhealthy BMC is exactly when a BMC factory reset is most likely needed.\nThe old store only resolved the manager URI and then POSTed.",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c3b6f7_864130d4",
+        "filename": "src/components/Composables/useFactoryReset.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-17T11:02:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "18bd80f5_522c9cd3",
       "range": {
         "startLine": 152,
         "startChar": 8,
@@ -98,6 +176,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d374f20e_726d2e22",
+        "filename": "src/views/Operations/FactoryReset/FactoryResetModal.vue",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-17T11:02:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed3bc1c2_842a14a0",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "704f9c31_def4239c",
@@ -111,6 +213,24 @@
       "writtenOn": "2026-12-15T15:45:03Z",
       "side": 1,
       "message": "The old Options API version had a watcher on isServerOff (immediate: true) that called v$.confirm.$touch(), so \"Field required\" showed as soon as the modal opened with the server on. That watcher was dropped, so the message now only appears after the checkbox changes or the user clicks confirm. Was dropping it intentional? The commit message doesn\u0027t mention the behaviour change.",
+      "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fc6373_f528b13c",
+        "filename": "src/views/Operations/FactoryReset/FactoryResetModal.vue",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001955
+      },
+      "writtenOn": "2026-12-17T11:02:42Z",
+      "side": 1,
+      "message": "Yes it was intentional ,validation error shouldn\u0027t come immediately upon opening the modal rather when submitting it",
+      "parentUuid": "704f9c31_def4239c",
       "revId": "819b01e3f4e90fa3c8548d3ce356d7b148e3f6cd",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
