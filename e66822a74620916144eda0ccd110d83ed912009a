@@ -36,6 +36,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "992e7efd_6d32de67",
+        "filename": "src/store/modules/Settings/NetworkStore.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-17T18:26:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a48cbbd_d74de56d",
+      "revId": "e66822a74620916144eda0ccd110d83ed912009a",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743c6f17_3170846f",
