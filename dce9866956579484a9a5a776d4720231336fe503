@@ -34,6 +34,24 @@
       "parentUuid": "700e6c21_2d66224a",
       "revId": "dce9866956579484a9a5a776d4720231336fe503",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270b395a_adf916cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001314
+      },
+      "writtenOn": "2026-12-18T09:03:19Z",
+      "side": 1,
+      "message": "Maybe, It needs a retrigger. Can you update the commit message and Save?",
+      "parentUuid": "68635d8e_8eebc9a9",
+      "revId": "dce9866956579484a9a5a776d4720231336fe503",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
