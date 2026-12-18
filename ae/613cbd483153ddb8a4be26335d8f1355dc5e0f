@@ -1,0 +1,9 @@
+Code-Review+2: Nikhil Ashoka <a.nikhil@ibm.com>
+Code-Review+1: Nishant Tiwari <tiwari.nishant@ibm.com>
+Verified+1: OpenBMC CI <openbmcbump-ci@yahoo.com>
+Submitted-by: Jason Westover <jwestover@nvidia.com>
+Submitted-at: Fri, 18 Dec 2026 19:00:59 +0000
+Reviewed-on: https://gerrit.openbmc.org/c/openbmc/webui-vue/+/95592
+Comments-Total: 12
+Project: openbmc/webui-vue
+Branch: refs/heads/master
