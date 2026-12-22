@@ -190,6 +190,24 @@
       "message": "Once the layout really is fixed (I injected `.b-table-fixed{table-layout:fixed}` on the BMC to check), some widths are too narrow for real data. With fixed layout the content runs into the next cell instead of the column growing:\n- Event Logs at 1280px: the Status column is 105px, but the toggle plus the \"Unresolved\" label needs 127px, so it runs into the action icons.\n- Sensors at 1280px: values like 641827639393.33 need 132px in a 111px column, and names like AverageHostMemoryBandwidth... need 304px in a 214px column.\n- Below the md breakpoint the tables no longer scroll. With `table-layout: fixed` and `width: 100%`, the table stays at the container width, so `.table-responsive-md` has nothing to scroll. At 600px, Event Logs date (66/100px), status (58/127px) and actions (57/84px) overflow, and so does \"Disconnect\" in Sessions (69/106px). Today these tables scroll horizontally instead.\n\nCould you re-check the widths against real data? Status probably needs a fixed px width like the checkbox column. Also, please give the fixed tables a min-width so they still scroll on small screens, for example:\n\n```\n.table-responsive-md \u003e .b-table-fixed {\n  min-width: 768px;\n}\n```",
       "revId": "290c060397732fe367f240c73055391f47a814b1",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fe3151_5a94d9ea",
+        "filename": "src/views/Logs/EventLogs/EventLogs.vue",
+        "patchSetId": 6
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1002063
+      },
+      "writtenOn": "2026-12-22T19:14:10Z",
+      "side": 1,
+      "message": "Thanks for the measurements.\n\nAlready in the patch-\n\n.table-responsive-md \u003e .b-table-fixed { min-width: 768px; } below md, so the tables scroll horizontally on small screens.\n\n.b-table-fixed { table-layout: fixed; }, because the bootstrap-vue-next stylesheet isn\u0027t imported.\n\nNew width values (in this patch set)\n\nEvent Logs:\n\nID: 10% to 15%\nSeverity: 15% (unchanged)\nDate: 15% (unchanged)\nDescription: 34% to 24%\nStatus: 13% to 18%\nActions: 13% (unchanged)\nRemoved text-nowrap from Date. In a local timezone the value is 2026-11-24 10:11:18 (IST UTC+5:30), and it ran into Description.\n\nSessions:\n\nSession ID and Context: 21% to 20%\nActions: 14% to 16%\n\nSensors:\n\nName: 25% to 22%\nStatus: 10% to 11%\nValue columns: 13% to 12%\nAdded text-break to the Name and value cells",
+      "parentUuid": "5d63642e_37d41d3c",
+      "revId": "290c060397732fe367f240c73055391f47a814b1",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
