@@ -335,16 +335,19 @@ export default {
   },
   methods: {
     formatSize(bytes) {
-      if (bytes >= 1000000000) {
-        return `${parseFloat((bytes / 1000000000).toFixed(2))} GB`;
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let value = Number(bytes) || 0;
+      let unitIndex = 0;
+      // Promote to the next unit once the rounded value reaches 1024, so
+      // values never display as "1024 KB" or "1024 MB".
+      while (
+        unitIndex < units.length - 1 &&
+        parseFloat(value.toFixed(2)) >= 1024
+      ) {
+        value /= 1024;
+        unitIndex++;
       }
-      if (bytes >= 1000000) {
-        return `${parseFloat((bytes / 1000000).toFixed(2))} MB`;
-      }
-      if (bytes >= 1000) {
-        return `${parseFloat((bytes / 1000).toFixed(2))} KB`;
-      }
-      return `${bytes} B`;
+      return `${parseFloat(value.toFixed(2))} ${units[unitIndex]}`;
     },
     onFilterChange({ activeFilters }) {
       this.activeFilters = activeFilters;
